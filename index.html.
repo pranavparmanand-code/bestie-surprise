@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 🎀</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #ffe5ef, #fff5f8, #fce1ed);
+  color: #92546d;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+main {
+  width: min(92%, 650px);
+  margin: auto;
+  padding: 55px 15px;
+}
+
+h1 {
+  color: #d46d96;
+  font-size: clamp(28px, 6vw, 42px);
+}
+
+p { line-height: 1.8; }
+
+.bow {
+  font-size: 55px;
+  animation: float 2s infinite ease-in-out;
+}
+
+button {
+  border: none;
+  background: #e88eaf;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 5px 15px #e7a9c2;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #d96e99;
+}
+
+.hidden { display: none; }
+
+.letter {
+  text-align: left;
+  line-height: 2;
+  padding: 25px;
+  background: #fffafd;
+  border: 2px dashed #e9a2bd;
+  border-radius: 18px;
+  margin-top: 25px;
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.reason {
+  background: #fffafd;
+  border: 1px solid #f1bfd1;
+  border-radius: 18px;
+  min-height: 110px;
+  padding: 18px 10px;
+  color: #bd6587;
+  cursor: pointer;
+  box-shadow: 0 5px 12px #e8b9ca44;
+}
+
+.reason span {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.reason:hover {
+  background: #ffeaf2;
+  transform: scale(1.03);
+}
+
+#message {
+  margin-top: 22px;
+  min-height: 65px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fffafd;
+  line-height: 1.8;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 13px;
+  color: #bd8299;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+  z-index: -1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+@media(max-width: 420px) {
+  .reasons { grid-template-columns: 1fr 1fr; }
+  main { padding-top: 35px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<section id="welcome">
+  <div class="bow">🎀</div>
+  <h1>Heyyy, Bestie!</h1>
+  <p>
+    Someone has prepared a tiny little surprise<br>
+    especially for you. 🌷
+  </p>
+  <p>Are you ready to open it?</p>
+  <button onclick="openLetter()">Open your surprise 💌</button>
+</section>
+
+<section id="letterSection" class="hidden">
+  <div class="bow">💌</div>
+  <h1>A Little Letter For You</h1>
+
+  <div class="letter">
+    Dear Bestie,
+
+    <p>
+      I just wanted to remind you how wonderful you are.
+      Even though we met online, I'm genuinely glad
+      our paths crossed.
+    </p>
+
+    <p>
+      Thank you for being yourself, for the random talks,
+      the laughs and all those little moments that make
+      an ordinary day better.
+    </p>
+
+    <p>
+      You deserve happiness, kindness, endless smiles
+      and all the beautiful things life has to offer.
+    </p>
+
+    <p>
+      Never forget how special you are. Keep shining
+      just the way you do! 🌸
+    </p>
+
+    With lots of friendship and good wishes,<br>
+    Your online bestie 💗
+  </div>
+
+  <button onclick="showReasons()">Waittt! There's more 🌷</button>
+</section>
+
+<section id="reasonsSection" class="hidden">
+  <div class="bow">🌷</div>
+  <h1>10 Little Reasons You're Special</h1>
+  <p>Tap each little heart to discover a surprise! 💗</p>
+
+  <div class="reasons" id="reasons"></div>
+  <div id="message">Pick any heart to reveal a compliment! ✨</div>
+
+  <button onclick="showFinal()">One last surprise 🥹</button>
+</section>
+
+<section id="finalSection" class="hidden">
+  <div class="bow">🧸</div>
+  <h1>One Last Thing...</h1>
+
+  <div class="card" style="
+    background:#fffafd;
+    padding:22px;
+    border-radius:22px;
+    border:1px solid #f5cada;
+  ">
+    <p>
+      The internet is a huge place, but somehow
+      it brought two people together.
+    </p>
+    <p>
+      I hope you always have reasons to smile,
+      dreams to chase and people who remind you
+      how amazing you are.
+    </p>
+    <h2>Stay happy, stay you! 🎀</h2>
+    <p>Sending you the biggest virtual hug! 🫂</p>
+  </div>
+
+  <button onclick="location.reload()">Replay the surprise ↻</button>
+</section>
+
+<footer>
+  Made with friendship, smiles & a little bit of magic ✨
+</footer>
+
+</main>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<button id="musicButton"
+  style="position:fixed;right:12px;bottom:12px;font-size:13px;padding:10px 15px"
+  onclick="toggleMusic()">🎵 Music: OFF</button>
+
+<script>
+const reasons = [
+  "Your smile deserves its own sunshine ☀️",
+  "You make conversations fun 💬",
+  "You have a beautiful heart 🌷",
+  "You deserve all the happiness 🎀",
+  "You're wonderfully unique 🦋",
+  "Your presence makes days brighter ✨",
+  "You're stronger than you think 🌸",
+  "You have your own special magic 💗",
+  "You're someone worth appreciating 🧸",
+  "The world is better with you in it 🌎"
+];
+
+const reasonsBox = document.getElementById("reasons");
+
+reasons.forEach((reason, index) => {
+  const button = document.createElement("button");
+  button.className = "reason";
+  button.innerHTML = `<span>💗</span>Reason ${index + 1}`;
+
+  button.onclick = () => {
+    document.getElementById("message").textContent = reason;
+    button.innerHTML = `<span>🌸</span>Opened!`;
+  };
+
+  reasonsBox.appendChild(button);
+});
+
+function showSection(id) {
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function openLetter() {
+  showSection("letterSection");
+  startMusic();
+}
+
+function showReasons() {
+  showSection("reasonsSection");
+}
+
+function showFinal() {
+  showSection("finalSection");
+}
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+function startMusic() {
+  music.play().then(() => {
+    musicButton.textContent = "🎵 Music: ON";
+  }).catch(() => {
+    musicButton.textContent = "🎵 Tap for music";
+  });
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    musicButton.textContent = "🎵 Music: OFF";
+  }
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = ["💗", "🌸", "✨", "💕"][
+    Math.floor(Math.random() * 4)
+  ];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 800);
+</script>
+
+</body>
+</html>
